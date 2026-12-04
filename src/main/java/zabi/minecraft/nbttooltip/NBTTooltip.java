@@ -70,7 +70,7 @@ public class NBTTooltip implements ClientModInitializer {
 
 		if (autoscroll_locks > 0) autoscroll_locks--;
 
-		if (!mc.hasShiftDown() && !isPressed(mc, SCROLL_DOWN) && !isPressed(mc, SCROLL_UP) && autoscroll_locks == 0) {
+		if (!mc.hasShiftDown() && !isPressed(SCROLL_DOWN) && !isPressed(SCROLL_UP) && autoscroll_locks == 0) {
 			NBTTooltip.ticks++;
 			int factor = 1;
 			if (mc.hasAltDown()) {
@@ -84,7 +84,7 @@ public class NBTTooltip implements ClientModInitializer {
 			}
 		}
 
-		if (isPressed(mc, TOGGLE_NBT)) {
+		if (isPressed(TOGGLE_NBT)) {
 			if (!flipflop_key_toggle) {
 				nbtKeyToggled = !nbtKeyToggled;
 			}
@@ -96,15 +96,15 @@ public class NBTTooltip implements ClientModInitializer {
 		}
 
 
-		if (!isPressed(mc, SCROLL_DOWN) && isPressed(mc, SCROLL_UP) && line_scrolled > 0 && cooldownTimeAcceptable()) {
+		if (!isPressed(SCROLL_DOWN) && isPressed(SCROLL_UP) && line_scrolled > 0 && cooldownTimeAcceptable()) {
 			line_scrolled--;
 		}
 
-		if (isPressed(mc, SCROLL_DOWN) && !isPressed(mc, SCROLL_UP) && cooldownTimeAcceptable()) {
+		if (isPressed(SCROLL_DOWN) && !isPressed(SCROLL_UP) && cooldownTimeAcceptable()) {
 			line_scrolled++;
 		}
 
-		if (isPressed(mc, SCROLL_DOWN) || isPressed(mc, SCROLL_UP)) {
+		if (isPressed(SCROLL_DOWN) || isPressed(SCROLL_UP)) {
 			if (fast_scroll_warmup < WAITTIME_BEFORE_FAST_SCROLL) fast_scroll_warmup++;
 			autoscroll_locks = 2;
 		} else {
@@ -116,8 +116,8 @@ public class NBTTooltip implements ClientModInitializer {
 		return fast_scroll_warmup == 0 || fast_scroll_warmup >= WAITTIME_BEFORE_FAST_SCROLL;
 	}
 
-	private static boolean isPressed(Minecraft mc, KeyMapping key) {
-		return !key.isUnbound() && key.isDown();
+	private static boolean isPressed(KeyMapping key) {
+		return !key.isUnbound() && InputConstants.isKeyDown(InputConstants.getKey(key.saveString()).getValue());
 	}
 
 	public static ArrayList<Component> transformTtip(ArrayList<Component> ttip, int lines) {
@@ -127,7 +127,7 @@ public class NBTTooltip implements ClientModInitializer {
 		}
 		if (ttip.size() > lines) {
 			if (lines + line_scrolled > ttip.size()) {
-				if (isPressed(Minecraft.getInstance(), SCROLL_DOWN)) {
+				if (isPressed(SCROLL_DOWN)) {
 					line_scrolled = ttip.size() - lines;
 				} else {
 					line_scrolled = 0;
@@ -190,7 +190,7 @@ public class NBTTooltip implements ClientModInitializer {
 	private static void handleClipboardCopy(ItemStack stack) {
 		Minecraft mc = Minecraft.getInstance();
 		if (true) {
-			if (isPressed(mc, COPY_TO_CLIPBOARD)) {
+			if (isPressed(COPY_TO_CLIPBOARD)) {
 				if (!flipflop_key_copy) {
 					flipflop_key_copy = true;
 					copyToClipboard(stack, mc);
